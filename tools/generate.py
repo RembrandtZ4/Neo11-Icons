@@ -333,6 +333,23 @@ APPS = {
  "qdbusviewer": "nodes", "steam": "gamepad", "hoptodesk": "remote",
 }
 APPS.update({"system-run": "run", "help-browser": "help", "help-contents": "help", "help-about": "info", "system-help": "help"})
+# Eigene Symbole für die persönlichen Ordner in der Explorer-Navigation (wie bei Windows 11):
+# farbige Kachel mit weißem Motiv – im Stil „silber“ silberne Kachel mit dunklem Motiv
+NAV = {"desktop": ("monitor", "#2b6cc4"), "downloads": ("down", "#1f8a3c"), "documents": ("lines", "#3a6fb0"),
+       "pictures": ("picture", "#138a7e"), "music": ("note", "#d9620b"), "videos": ("play", "#7b45c9"),
+       "home": ("house", "#6b6b6b")}
+def nav_tile(emblem_name, color):
+    body = E[emblem_name]
+    if FARBE:
+        body = body.replace(W, color).replace(G, color).replace(D, "#ffffff")
+        tile = f'<rect x="3" y="3" width="26" height="26" rx="6.5" fill="{color}"/>'
+    else:
+        tile = f'<rect x="3" y="3" width="26" height="26" rx="6.5" fill="{G}"/>'
+    return tile + em(body, 16, 16, 1.9)
+for _n, (_e, _c) in NAV.items():
+    GLYPHS[f"nav-{_n}"] = nav_tile(_e, _c)
+PLACES_EXTRA.update({f"neo11-nav-{_n}": f"nav-{_n}" for _n in NAV})
+
 PLACES = {**PLACES_EXTRA, "start-here": "tiles", "start-here-kde": "tiles", "start-here-kde-symbolic": "tiles", "start-here-kde-plasma": "tiles"}
 
 def main():
