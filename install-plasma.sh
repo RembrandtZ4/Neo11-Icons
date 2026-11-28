@@ -18,6 +18,30 @@ mkdir -p "$HOME/.local/share/aurorae/themes/Neo11"
 cp -rT plasma/aurorae/Neo11 "$HOME/.local/share/aurorae/themes/Neo11"
 DEKO_AKTIV="$(kreadconfig6 --file kwinrc --group org.kde.kdecoration2 --key theme 2>/dev/null)"
 
+# Fensterdekoration „Neo11“ mit Klassy (C++) – flink wie Breeze, ohne das Stocken der Maus beim
+# Öffnen neuer Fenster, das die Aurorae-Dekorationen (Fluent, Neo11) mit NVIDIA verursachen können
+fenster_klassy() {
+  if ! command -v klassy-settings >/dev/null 2>&1; then
+    echo "Klassy wird installiert (aus dem AUR, das dauert ein paar Minuten) …"
+    if command -v paru >/dev/null 2>&1; then
+      paru -S --needed --noconfirm klassy
+    elif command -v yay >/dev/null 2>&1; then
+      yay -S --needed --noconfirm klassy
+    else
+      echo "Bitte zuerst Klassy installieren (z. B. paru -S klassy) und dann erneut starten."
+      return 1
+    fi
+  fi
+  klassy-settings -f -i "$(pwd)/plasma/klassy/Neo11.klpw" >/dev/null 2>&1 || true
+  klassy-settings -w "Neo11" >/dev/null 2>&1 || true
+  kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key library org.kde.klassy
+  kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key theme Klassy
+  kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key ButtonsOnLeft M
+  kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key ButtonsOnRight IAX
+  busctl --user call org.kde.KWin /KWin org.kde.KWin reconfigure >/dev/null 2>&1 || true
+  echo "Fensterdekoration: Klassy mit Neo11-Voreinstellung (Schließen-Knopf silbern)."
+}
+
 fenster_neo11() {
   kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key library org.kde.kwin.aurorae
   kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key theme __aurorae__svg__Neo11
@@ -47,6 +71,9 @@ for arg in "$@"; do
       ;;
     --fenster)
       fenster_neo11
+      ;;
+    --klassy)
+      fenster_klassy
       ;;
     --taskleiste-win11)
       # Wie Windows 11: Leiste 48 px hoch, Symbole 24 px, normaler Abstand zwischen den Symbolen
@@ -99,6 +126,6 @@ fi
 echo "Fertig! „Neo11“ ist installiert."
 echo "Aktivieren: Systemeinstellungen ▸ Farben & Design ▸ Plasma-Stil ▸ „Neo11“"
 echo "            und ▸ Farben ▸ „Neo11“ – oder einfach: ./install-plasma.sh --aktivieren"
-echo "Nur die Fensterdekoration einschalten: ./install-plasma.sh --fenster"
+echo "Nur die Fensterdekoration einschalten: ./install-plasma.sh --fenster  (schneller, mit Klassy: --klassy)"
 echo "Taskleiste wie Windows 11 (48 px hoch): ./install-plasma.sh --taskleiste-win11"
 echo "Symbole in der Taskleiste kleiner: im Ordner Neo11-Icons ./install.sh 75   (Größe in Prozent)"

@@ -91,6 +91,8 @@ Opaque title bar with round buttons based on Fluent-round-dark – the close but
 
 Or: **System Settings ▸ Colors & Themes ▸ Window Decorations ▸ “Neo11”**.
 
+**Faster alternative with Klassy:** Aurorae decorations (Fluent, Neo11) can make the mouse stutter briefly whenever a new window opens, especially with NVIDIA on Wayland. `./install-plasma.sh --klassy` installs [Klassy](https://github.com/paulmcauley/klassy) (a C++ decoration, as fast as Breeze) with a Neo11 preset: Windows 11 buttons, silver close button, rounded corners.
+
 ![Window decoration Neo11 – active window in front, mouse over the close button; inactive window behind](docs/fensterdekoration.png)
 
 ![Window buttons: normal, hover, pressed](docs/fensterknoepfe.png)
@@ -206,6 +208,8 @@ Undurchsichtige Titelleiste mit runden Knöpfen auf Basis von Fluent-round-dark 
 ```
 
 Oder: **Systemeinstellungen ▸ Farben & Design ▸ Fensterdekorationen ▸ „Neo11“**.
+
+**Schnellere Alternative mit Klassy:** Aurorae-Dekorationen (Fluent, Neo11) können beim Öffnen jedes neuen Fensters die Maus kurz stocken lassen, besonders mit NVIDIA unter Wayland. `./install-plasma.sh --klassy` installiert [Klassy](https://github.com/paulmcauley/klassy) (Dekoration in C++, so flink wie Breeze) mit einer Neo11-Voreinstellung: Knöpfe wie Windows 11, Schließen-Knopf silbern, runde Ecken.
 
 ![Fensterdekoration Neo11 – vorne aktiv, Maus über dem Schließen-Knopf; hinten ein inaktives Fenster](docs/fensterdekoration.png)
 
