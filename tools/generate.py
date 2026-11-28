@@ -159,8 +159,22 @@ def folder(name):
     if FARBE:
         body = body.replace(G, "#ffe08a")   # helle Stellen im Motiv passend zum Gelb
     return base + em(body, 16, 19.6, 0.95)
+SEITE = os.environ.get("NEO11_SEITE", "farbig")   # farbig | gross | klein (alter Stil)
+
 def page(name):
-    return PAGE + em(emblem(name), 16, 18.5, 1.05)
+    """Dateityp-Symbol. Damit man die Typen auch in der kleinen Listenansicht (16 px) erkennt:
+    farbig  – Blatt in der Typfarbe mit großem weißem Motiv
+    gross   – silbernes Blatt mit großem farbigem Motiv
+    klein   – silbernes Blatt mit kleinem Motiv (ursprünglicher Stil)"""
+    if not FARBE or SEITE == "klein":
+        return PAGE + em(emblem(name), 16, 18.5, 1.05)
+    if SEITE == "gross":
+        return PAGE + em(emblem(name), 15.5, 18.5, 1.55)
+    col = EMBLEM_COLOR.get(name, "#5a5a5a")
+    body = E["lines" if name == "doc" else name].replace(W, col).replace(G, col).replace(D, "#ffffff")
+    sheet = (f'<path d="M8 3h11l6 6v18a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" fill="{col}"/>'
+             f'<path d="M19 3v4a2 2 0 0 0 2 2h4z" fill="#ffffff" opacity=".45"/>')
+    return sheet + em(body, 15.5, 18.5, 1.5)
 
 GLYPHS.update({
  "f-home-silver": FOLDER_BASE + em(E["house"], 16, 19.6, 0.95),   # „user-home“ bleibt silbern (Startmenü, Bedienelemente)

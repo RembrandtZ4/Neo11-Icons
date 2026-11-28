@@ -23,7 +23,7 @@ Then: **System Settings ▸ Colors & Themes ▸ Icons ▸ “Neo11 Silber”**.
 
 ## Colored folders and file types
 
-By default, apps stay silver (calm taskbar), but **folders are yellow like on Windows 11** and **file types get a colored emblem** – PDF red, video purple, music orange, images teal and so on. That makes files much easier to tell apart in the file manager.
+By default, apps stay silver (calm taskbar), but **folders are yellow like on Windows 11** and **file types are colored sheets with a white emblem** – PDF red, video purple, music orange, images teal and so on. That makes files easy to tell apart, even at 16 px in the details list.
 
 ![Colored folders and file types](docs/farbe.png)
 
@@ -130,7 +130,7 @@ Danach: **Systemeinstellungen ▸ Farben & Design ▸ Symbole ▸ „Neo11 Silbe
 
 ## Farbige Ordner und Dateitypen
 
-Standardmäßig bleiben die Programme silbern (ruhige Taskleiste), aber **Ordner sind gelb wie bei Windows 11** und **Dateitypen bekommen ein farbiges Motiv** – PDF rot, Video lila, Musik orange, Bilder türkis usw. So lassen sich Dateien im Explorer viel leichter auseinanderhalten.
+Standardmäßig bleiben die Programme silbern (ruhige Taskleiste), aber **Ordner sind gelb wie bei Windows 11** und **Dateitypen sind farbige Blätter mit weißem Motiv** – PDF rot, Video lila, Musik orange, Bilder türkis usw. So lassen sich Dateien auch in der kleinen Listenansicht (16 px) gut auseinanderhalten.
 
 ![Farbige Ordner und Dateitypen](docs/farbe.png)
 
