@@ -21,6 +21,19 @@ cd Neo11-Icons
 
 Then: **System Settings ▸ Colors & Themes ▸ Icons ▸ “Neo11 Silber”**.
 
+## Colored folders and file types
+
+By default, apps stay silver (calm taskbar), but **folders are yellow like on Windows 11** and **file types get a colored emblem** – PDF red, video purple, music orange, images teal and so on. That makes files much easier to tell apart in the file manager.
+
+![Colored folders and file types](docs/farbe.png)
+
+```bash
+./install.sh --silber   # everything silver (original style)
+./install.sh --farbe    # back to colored folders and file types
+```
+
+The choice is remembered and can be combined with the size, e.g. `./install.sh --silber 75`.
+
 ## Change the icon size
 
 ```bash
@@ -114,6 +127,19 @@ cd Neo11-Icons
 ```
 
 Danach: **Systemeinstellungen ▸ Farben & Design ▸ Symbole ▸ „Neo11 Silber“**.
+
+## Farbige Ordner und Dateitypen
+
+Standardmäßig bleiben die Programme silbern (ruhige Taskleiste), aber **Ordner sind gelb wie bei Windows 11** und **Dateitypen bekommen ein farbiges Motiv** – PDF rot, Video lila, Musik orange, Bilder türkis usw. So lassen sich Dateien im Explorer viel leichter auseinanderhalten.
+
+![Farbige Ordner und Dateitypen](docs/farbe.png)
+
+```bash
+./install.sh --silber   # alles silbern (ursprünglicher Stil)
+./install.sh --farbe    # wieder farbige Ordner und Dateitypen
+```
+
+Die Wahl wird gemerkt und lässt sich mit der Größe kombinieren, z. B. `./install.sh --silber 75`.
 
 ## Symbolgröße ändern
 

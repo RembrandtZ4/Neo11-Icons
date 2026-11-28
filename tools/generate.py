@@ -1,16 +1,22 @@
 #!/usr/bin/env python3
-"""Erzeugt das Icon-Theme „Neo11 Silber“. Aufruf: python3 tools/generate.py [Größe in %, Standard 90]"""
+"""Erzeugt das Icon-Theme „Neo11 Silber“. Aufruf: python3 tools/generate.py [Größe in %, Standard 90]
+
+Stil über die Umgebungsvariable NEO11_STIL:
+  farbe  (Standard) – Programme silbern, Ordner gelb wie bei Windows 11, Dateitypen mit farbigem Motiv
+  silber            – alles silbern (ursprünglicher Stil)
+"""
 import math, os, sys, shutil, pathlib
 
 PERCENT = float(sys.argv[1]) if len(sys.argv) > 1 else 90.0
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = pathlib.Path(os.environ["NEO11_OUT"]) if os.environ.get("NEO11_OUT") else ROOT / "Neo11-Silber"
 G, D, M, W = "url(#g)", "#1c1c1c", "#8f8f8f", "#ffffff"
+FARBE = os.environ.get("NEO11_STIL", "farbe") != "silber"
 
 def svg(body):
     s = (PERCENT / 100.0) * 32 / 26          # Motive sind auf 26 px (3..29) gezeichnet
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
-<defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="0" y1="3" x2="0" y2="29"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#a9a9a9"/></linearGradient></defs>
+<defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="0" y1="3" x2="0" y2="29"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#a9a9a9"/></linearGradient><linearGradient id="y" gradientUnits="userSpaceOnUse" x1="0" y1="12" x2="0" y2="27"><stop offset="0" stop-color="#ffd966"/><stop offset="1" stop-color="#f4b82c"/></linearGradient></defs>
 <g transform="translate(16 16) scale({s:.4f}) translate(-16 -16)">
 {body}
 </g>
@@ -130,13 +136,34 @@ def _gear_small():
     return f'<polygon points="{" ".join(pts)}" fill="{D}"/><circle cx="0" cy="0" r="1.5" fill="{G}"/>'
 E["gearsm"] = _gear_small()
 
-def folder(emblem):
-    return FOLDER_BASE + (em(E[emblem], 16, 19.6, 0.95) if emblem else "")
-def page(emblem):
-    return PAGE + em(E[emblem], 16, 18.5, 1.05)
+# Farben im Stil von Windows 11 (nur im Stil „farbe“)
+FOLDER_YELLOW = ('<path d="M3 9a2.5 2.5 0 0 1 2.5-2.5h7l2.5 2.5h11.5A2.5 2.5 0 0 1 29 11.5v13a2.5 2.5 0 0 1-2.5 2.5h-21A2.5 2.5 0 0 1 3 24.5z" fill="#e2a419"/>'
+                 '<rect x="3" y="11.6" width="26" height="15.4" rx="2.5" fill="url(#y)"/>')
+EMBLEM_COLOR = {
+ "lines": "#5a5a5a", "doc": "#2b6cc4", "picture": "#138a7e", "note": "#d9620b", "play": "#7b45c9", "down": "#1f8a3c",
+ "monitor": "#2b6cc4", "house": "#6b5a2a", "cloud": "#2b6cc4", "net": "#5a5a5a", "question": "#5a5a5a",
+ "prompt": "#1f8a3c", "globe": "#2b6cc4", "disc": "#5a5a5a", "grid": "#1e7d45", "chart": "#c43e1c",
+ "zip": "#a8741a", "gearsm": "#5a5a5a", "pdfband": "#c42b1c",
+}
+def emblem(name, color_default=D):
+    body = E["lines" if name == "doc" else name]
+    if FARBE:
+        body = body.replace(D, EMBLEM_COLOR.get(name, color_default))
+    return body
+
+def folder(name):
+    base = FOLDER_YELLOW if FARBE else FOLDER_BASE
+    if not name:
+        return base
+    body = emblem(name)
+    if FARBE:
+        body = body.replace(G, "#ffe08a")   # helle Stellen im Motiv passend zum Gelb
+    return base + em(body, 16, 19.6, 0.95)
+def page(name):
+    return PAGE + em(emblem(name), 16, 18.5, 1.05)
 
 GLYPHS.update({
- "f-docs": folder("lines"), "f-pics": folder("picture"), "f-music": folder("note"), "f-videos": folder("play"),
+ "f-plain": folder(None), "f-docs": folder("lines"), "f-pics": folder("picture"), "f-music": folder("note"), "f-videos": folder("play"),
  "f-down": folder("down"), "f-desk": folder("monitor"), "f-home": folder("house"), "f-cloud": folder("cloud"), "f-net": folder("net"),
  "trash": f'<rect x="5" y="6" width="22" height="3.2" rx="1.4" fill="{G}"/><rect x="12.5" y="3" width="7" height="3.6" rx="1.2" fill="{G}"/><path d="M7 10.6h18l-1.5 16.2a2.3 2.3 0 0 1-2.3 2.1H10.8a2.3 2.3 0 0 1-2.3-2.1z" fill="{G}"/>' + st("M12.5 14.5v10M16 14.5v10M19.5 14.5v10", 1.6),
  "trash-full": f'<path d="M9 9.5l3-6 6 2.4-1.2 4z" fill="{M}"/><path d="M15.5 9l6-5 3 3.6-2.6 2.6z" fill="{W}"/><rect x="5" y="8" width="22" height="3" rx="1.4" fill="{G}"/><path d="M7 12.2h18l-1.4 14.6a2.3 2.3 0 0 1-2.3 2.1H10.7a2.3 2.3 0 0 1-2.3-2.1z" fill="{G}"/>' + st("M12.5 15.5v9.5M16 15.5v9.5M19.5 15.5v9.5", 1.6),
@@ -145,7 +172,7 @@ GLYPHS.update({
  "optical": f'<circle cx="16" cy="16" r="12.8" fill="{G}"/><circle cx="16" cy="16" r="9.2" fill="none" stroke="{D}" stroke-width=".8" opacity=".3"/><circle cx="16" cy="16" r="4.6" fill="{D}" opacity=".35"/><circle cx="16" cy="16" r="2.1" fill="{D}"/>',
  "m-text": page("lines"), "m-image": page("picture"), "m-audio": page("note"), "m-video": page("play"),
  "m-pdf": page("pdfband"), "m-archive": page("zip"), "m-script": page("prompt"), "m-exec": page("gearsm"),
- "m-iso": page("disc"), "m-html": page("globe"), "m-sheet": page("grid"), "m-slides": page("chart"), "m-unknown": page("question"),
+ "m-doc": page("doc"), "m-iso": page("disc"), "m-html": page("globe"), "m-sheet": page("grid"), "m-slides": page("chart"), "m-unknown": page("question"),
 })
 
 GLYPHS.update({
@@ -154,7 +181,7 @@ GLYPHS.update({
 })
 
 PLACES_EXTRA = {
- "folder": "folder", "inode-directory": "folder", "folder-documents": "f-docs", "folder-pictures": "f-pics", "folder-images": "f-pics",
+ "folder": "f-plain", "inode-directory": "f-plain", "folder-documents": "f-docs", "folder-pictures": "f-pics", "folder-images": "f-pics",
  "folder-music": "f-music", "folder-sound": "f-music", "folder-videos": "f-videos", "folder-video": "f-videos",
  "folder-download": "f-down", "folder-downloads": "f-down", "folder-desktop": "f-desk",
  "user-home": "f-home", "folder-home": "f-home", "folder-cloud": "f-cloud", "folder-network": "f-net", "folder-remote": "f-net", "network-workgroup": "f-net",
@@ -176,8 +203,8 @@ MIMETYPES = {
  "application-x-executable": "m-exec", "application-x-sharedlib": "m-exec",
  "application-x-cd-image": "m-iso", "application-x-iso9660-image": "m-iso",
  "text-html": "m-html", "application-xhtml+xml": "m-html",
- "x-office-document": "m-text", "application-vnd.oasis.opendocument.text": "m-text", "application-msword": "m-text",
- "application-vnd.openxmlformats-officedocument.wordprocessingml.document": "m-text",
+ "x-office-document": "m-doc", "application-vnd.oasis.opendocument.text": "m-doc", "application-msword": "m-doc",
+ "application-vnd.openxmlformats-officedocument.wordprocessingml.document": "m-doc",
  "x-office-spreadsheet": "m-sheet", "application-vnd.oasis.opendocument.spreadsheet": "m-sheet", "text-csv": "m-sheet",
  "application-vnd.openxmlformats-officedocument.spreadsheetml.sheet": "m-sheet",
  "x-office-presentation": "m-slides", "application-vnd.oasis.opendocument.presentation": "m-slides",
@@ -221,7 +248,7 @@ def main():
             (d / f"{name}.svg").write_text(svg(GLYPHS[glyph]))
     (OUT / "index.theme").write_text(f"""[Icon Theme]
 Name=Neo11 Silber
-Comment=Weiß-silberne Programmsymbole passend zu Neo11Menu (Symbolgröße {PERCENT:.0f} %)
+Comment=Weiß-silberne Programmsymbole passend zu Neo11Menu ({"farbige Ordner und Dateitypen" if FARBE else "alles silbern"}, Symbolgröße {PERCENT:.0f} %)
 Inherits=breeze-dark,breeze,hicolor
 Example=folder
 DisplayDepth=32
@@ -255,7 +282,7 @@ MaxSize=512
 Type=Scalable
 Context=MimeTypes
 """)
-    print(f"{len(APPS) + len(PLACES) + len(DEVICES) + len(MIMETYPES)} Symbole aus {len(GLYPHS)} Motiven erzeugt ({PERCENT:.0f} %).")
+    print(f"{len(APPS) + len(PLACES) + len(DEVICES) + len(MIMETYPES)} Symbole aus {len(GLYPHS)} Motiven erzeugt ({PERCENT:.0f} %, Stil {"farbe" if FARBE else "silber"}).")
 
 if __name__ == "__main__":
     main()

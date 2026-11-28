@@ -1,6 +1,6 @@
 [Icon Theme]
 Name=Neo11 Silber
-Comment=Weiß-silberne Programmsymbole passend zu Neo11Menu (Symbolgröße 90 %)
+Comment=Weiß-silberne Programmsymbole passend zu Neo11Menu (farbige Ordner und Dateitypen, Symbolgröße 90 %)
 Inherits=breeze-dark,breeze,hicolor
 Example=folder
 DisplayDepth=32
