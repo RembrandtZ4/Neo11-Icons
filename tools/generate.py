@@ -163,6 +163,7 @@ def page(name):
     return PAGE + em(emblem(name), 16, 18.5, 1.05)
 
 GLYPHS.update({
+ "f-home-silver": FOLDER_BASE + em(E["house"], 16, 19.6, 0.95),   # „user-home“ bleibt silbern (Startmenü, Bedienelemente)
  "f-plain": folder(None), "f-docs": folder("lines"), "f-pics": folder("picture"), "f-music": folder("note"), "f-videos": folder("play"),
  "f-down": folder("down"), "f-desk": folder("monitor"), "f-home": folder("house"), "f-cloud": folder("cloud"), "f-net": folder("net"),
  "trash": f'<rect x="5" y="6" width="22" height="3.2" rx="1.4" fill="{G}"/><rect x="12.5" y="3" width="7" height="3.6" rx="1.2" fill="{G}"/><path d="M7 10.6h18l-1.5 16.2a2.3 2.3 0 0 1-2.3 2.1H10.8a2.3 2.3 0 0 1-2.3-2.1z" fill="{G}"/>' + st("M12.5 14.5v10M16 14.5v10M19.5 14.5v10", 1.6),
@@ -184,7 +185,7 @@ PLACES_EXTRA = {
  "folder": "f-plain", "inode-directory": "f-plain", "folder-documents": "f-docs", "folder-pictures": "f-pics", "folder-images": "f-pics",
  "folder-music": "f-music", "folder-sound": "f-music", "folder-videos": "f-videos", "folder-video": "f-videos",
  "folder-download": "f-down", "folder-downloads": "f-down", "folder-desktop": "f-desk",
- "user-home": "f-home", "folder-home": "f-home", "folder-cloud": "f-cloud", "folder-network": "f-net", "folder-remote": "f-net", "network-workgroup": "f-net",
+ "user-home": "f-home-silver", "folder-home": "f-home", "folder-cloud": "f-cloud", "folder-network": "f-net", "folder-remote": "f-net", "network-workgroup": "f-net",
  "user-trash": "trash", "trash-empty": "trash", "user-trash-full": "trash-full", "trash-full": "trash-full",
 }
 DEVICES = {
