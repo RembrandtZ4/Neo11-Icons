@@ -27,12 +27,20 @@ By default, apps stay silver (calm taskbar), but **folders are yellow like on Wi
 
 ![Colored folders and file types](docs/farbe.png)
 
+**Music and video files** look like the file icons of the [NeoNote Media Player](https://github.com/RembrandtZ4/NeoNote-Media-Player): a light sheet with a blue neon note or film strip and the format label (MP3, FLAC, MKV …). In the small list view (up to 31 px) without the label.
+
+![Music and video in NeoNote style](docs/neonote-medien.png)
+
+All of this is optional – in **Neo Settings ▸ Personalization ▸ Neo11 icons** or on the command line:
+
 ```bash
-./install.sh --silber   # everything silver (original style)
-./install.sh --farbe    # back to colored folders and file types
+./install.sh --silber            # everything silver (original style)
+./install.sh --farbe             # colored folders and file types (default)
+./install.sh --blatt-farbig      # file types: colored sheet (default) – or --blatt-gross / --blatt-klein
+./install.sh --medien-neonote    # music/video in NeoNote style (default) – or --medien-normal
 ```
 
-The choice is remembered and can be combined with the size, e.g. `./install.sh --silber 75`.
+The choice is remembered (`~/.config/neo11-icons.conf`) and can be combined with the size, e.g. `./install.sh --silber 75`.
 
 ## Change the icon size
 
@@ -134,12 +142,20 @@ Standardmäßig bleiben die Programme silbern (ruhige Taskleiste), aber **Ordner
 
 ![Farbige Ordner und Dateitypen](docs/farbe.png)
 
+**Musik- und Videodateien** sehen aus wie die Dateisymbole des [NeoNote Media Players](https://github.com/RembrandtZ4/NeoNote-Media-Player): helles Blatt mit blauer Neon-Note bzw. Filmstreifen und dem Formatkürzel (MP3, FLAC, MKV …). In der kleinen Listenansicht (bis 31 px) ohne Kürzel.
+
+![Musik und Video im NeoNote-Stil](docs/neonote-medien.png)
+
+Alles ist optional – in **Neo Settings ▸ Personalisierung ▸ Neo11-Symbole** oder im Terminal:
+
 ```bash
-./install.sh --silber   # alles silbern (ursprünglicher Stil)
-./install.sh --farbe    # wieder farbige Ordner und Dateitypen
+./install.sh --silber            # alles silbern (ursprünglicher Stil)
+./install.sh --farbe             # farbige Ordner und Dateitypen (Standard)
+./install.sh --blatt-farbig      # Dateitypen als farbiges Blatt (Standard) – oder --blatt-gross / --blatt-klein
+./install.sh --medien-neonote    # Musik/Video im NeoNote-Stil (Standard) – oder --medien-normal
 ```
 
-Die Wahl wird gemerkt und lässt sich mit der Größe kombinieren, z. B. `./install.sh --silber 75`.
+Die Wahl wird gemerkt (`~/.config/neo11-icons.conf`) und lässt sich mit der Größe kombinieren, z. B. `./install.sh --silber 75`.
 
 ## Symbolgröße ändern
 

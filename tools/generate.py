@@ -160,6 +160,88 @@ def folder(name):
         body = body.replace(G, "#ffe08a")   # helle Stellen im Motiv passend zum Gelb
     return base + em(body, 16, 19.6, 0.95)
 SEITE = os.environ.get("NEO11_SEITE", "farbig")   # farbig | gross | klein (alter Stil)
+MEDIEN = os.environ.get("NEO11_MEDIEN", "neonote") # neonote | normal – Musik/Video im Look von NeoNote
+
+# ── NeoNote-Look für Musik und Video ─────────────────────────────────────────
+# Wie die Dateisymbole von NeoNote: helles Blatt, Doppelnote bzw. Filmstreifen als blaue
+# Neonröhre und unten das Formatkürzel (MP3, FLAC, MKV …). Bis 31 px ohne Kürzel, damit
+# es in der Listenansicht klar bleibt.
+NN_BLUE = "#2f86e0"
+NN_NOTE_D = "M45.4 72.0L45.4 72.0L45.2 73.2L44.8 74.4L44.3 75.5L43.6 76.6L42.8 77.7L41.8 78.8L40.7 79.8L39.5 80.7L38.1 81.5L36.7 82.2L35.3 82.7L34.0 83.2L32.7 83.5L31.4 83.7L30.2 83.8L28.9 83.8L27.8 83.6L26.6 83.4L25.6 83.1L24.6 82.7L23.7 82.2L22.9 81.6L22.2 80.9L21.6 80.2L21.1 79.3L20.8 78.2L20.6 77.1L20.6 76.0L20.8 74.8L21.2 73.6L21.7 72.5L22.4 71.4L23.2 70.3L24.2 69.2L25.3 68.2L26.5 67.3L27.9 66.5L29.3 65.8L30.7 65.3L32.0 64.8L33.3 64.5L34.6 64.3L35.8 64.2L37.1 64.2L38.2 64.4L39.4 64.6L40.4 64.9L41.4 65.3L42.3 65.8L42.5 65.9L42.5 29.0L81.0 20.0L81.0 64.0L79.4 64.0L79.4 64.0L79.2 65.2L78.8 66.4L78.3 67.5L77.6 68.6L76.8 69.7L75.8 70.8L74.7 71.8L73.5 72.7L72.1 73.5L70.7 74.2L69.3 74.7L68.0 75.2L66.7 75.5L65.4 75.7L64.2 75.8L62.9 75.8L61.8 75.6L60.6 75.4L59.6 75.1L58.6 74.7L57.7 74.2L56.9 73.6L56.2 72.9L55.6 72.2L55.1 71.3L54.8 70.2L54.6 69.1L54.6 68.0L54.8 66.8L55.2 65.6L55.7 64.5L56.4 63.4L57.2 62.3L58.2 61.2L59.3 60.2L60.5 59.3L61.9 58.5L63.3 57.8L64.7 57.3L66.0 56.8L67.3 56.5L68.6 56.3L69.8 56.2L71.1 56.2L72.2 56.4L73.4 56.6L74.4 56.9L75.4 57.3L76.3 57.8L76.5 57.9L76.5 32.1L47.0 38.9L47.0 72.0L45.4 72.0Z"
+NN_NOTE_INNER = "M46 34.5L77.5 27"
+NN_NOTE_BOX = (20.585, 20.0, 60.415, 63.768)
+NN_FILM_BOX = (-50.0, -39.0, 100.0, 78.0)
+def _nn_film_paths():
+    holes = "".join(f'<rect x="{-42 + i * 18.875:.2f}" y="{y}" width="8.5" height="8.58" rx="2.5"/>'
+                    for i in range(5) for y in (-33.54, 24.96))
+    return '<rect x="-50" y="-39" width="100" height="78" rx="12"/>' + holes
+NN_FILM_TRI = "-10.92,-14.3 16.12,0 -10.92,14.3"
+
+AUDIO_LABELS = {
+ "audio-mpeg": "MP3", "audio-mp3": "MP3", "audio-flac": "FLAC", "audio-x-flac": "FLAC", "audio-ogg": "OGG",
+ "audio-x-vorbis+ogg": "OGG", "audio-opus": "OPUS", "audio-x-opus+ogg": "OPUS", "audio-mp4": "M4A", "audio-x-m4a": "M4A",
+ "audio-x-m4b": "M4B", "audio-aac": "AAC", "audio-x-aac": "AAC", "audio-wav": "WAV", "audio-x-wav": "WAV",
+ "audio-x-ms-wma": "WMA", "audio-x-ape": "APE", "audio-x-wavpack": "WV", "audio-x-aiff": "AIFF", "audio-x-musepack": "MPC",
+ "audio-x-tta": "TTA", "audio-x-matroska": "MKA", "audio-ac3": "AC3", "audio-vnd.dts": "DTS", "audio-x-speex": "SPX",
+ "audio-x-dsf": "DSF", "audio-x-dff": "DFF", "audio-amr": "AMR", "audio-basic": "AU", "audio-x-mpegurl": "M3U",
+ "audio-x-scpls": "PLS", "audio-x-generic": "",
+}
+VIDEO_LABELS = {
+ "video-mp4": "MP4", "video-x-m4v": "M4V", "video-x-matroska": "MKV", "video-webm": "WEBM", "video-x-msvideo": "AVI",
+ "video-avi": "AVI", "video-quicktime": "MOV", "video-x-ms-wmv": "WMV", "video-x-ms-asf": "ASF", "video-x-flv": "FLV",
+ "video-mpeg": "MPG", "video-mp2t": "TS", "video-3gpp": "3GP", "video-ogg": "OGV", "video-dv": "DV", "video-x-generic": "",
+}
+
+def nn_media(kind, label, small):
+    """Ein Medien-Dateisymbol im NeoNote-Stil (32er-Raster)."""
+    if small:
+        L, T, R, B, fold = 3.75, 1.0, 28.25, 31.0, 8.0
+    else:
+        L, T, R, B, fold = 5.0, 1.75, 27.0, 30.25, 6.5
+    rad = 1.75
+    page_d = (f"M{L+rad} {T}L{R-fold} {T}L{R} {T+fold}L{R} {B-rad}Q{R} {B} {R-rad} {B}L{L+rad} {B}"
+              f"Q{L} {B} {L} {B-rad}L{L} {T+rad}Q{L} {T} {L+rad} {T}Z")
+    ear_d = (f"M{R-fold} {T}L{R-fold} {T+fold-rad*.6}Q{R-fold} {T+fold} {R-fold+rad*.6} {T+fold}L{R} {T+fold}Z")
+    out = ('<defs><linearGradient id="nnp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/>'
+           '<stop offset="1" stop-color="#eef1f5"/></linearGradient><linearGradient id="nne" x1="0" y1="1" x2="1" y2="0">'
+           '<stop offset="0" stop-color="#dfe4ea"/><stop offset="1" stop-color="#f7f9fb"/></linearGradient></defs>')
+    sw = 0.8 if small else 0.45
+    out += f'<path d="{page_d}" fill="url(#nnp)" stroke="#b9c1cc" stroke-width="{sw}"/>'
+    out += f'<path d="{ear_d}" fill="url(#nne)" stroke="#b9c1cc" stroke-width="{sw}" stroke-linejoin="round"/>'
+    cx = (L + R) / 2
+    cy = 16.75 if (small or not label) else 13.5
+    if kind == "audio":
+        bx, by, bw, bh = NN_NOTE_BOX
+        target = 18.75 if small else 14.0
+        shape = f'<path d="{NN_NOTE_D}"/><path d="{NN_NOTE_INNER}"/>'
+    else:
+        bx, by, bw, bh = NN_FILM_BOX
+        target = 21.0 if small else 16.0
+        shape = _nn_film_paths()
+    k = target / max(bw, bh * 1.1)
+    tf = f"translate({cx} {cy}) scale({k:.4f}) translate({-(bx + bw / 2):.2f} {-(by + bh / 2):.2f})"
+    layers = []
+    if not small:
+        for w, a in ((1.75, .07), (1.125, .12), (0.75, .18)):
+            layers.append(f'<g fill="none" stroke="{NN_BLUE}" stroke-opacity="{a}" stroke-width="{w / k:.2f}" stroke-linecap="round" stroke-linejoin="round">{shape}</g>')
+    tube = (1.125 if small else 0.65) / k
+    layers.append(f'<g fill="none" stroke="{NN_BLUE}" stroke-width="{tube:.2f}" stroke-linecap="round" stroke-linejoin="round">{shape}</g>')
+    if kind == "video":
+        layers.append(f'<polygon points="{NN_FILM_TRI}" fill="{NN_BLUE}"/>')
+    if not small:
+        layers.append(f'<g fill="none" stroke="#ffffff" stroke-opacity=".67" stroke-width="{0.175 / k:.2f}" stroke-linejoin="round">{shape.split("<path d=\"" + NN_NOTE_INNER)[0] if kind == "audio" else shape.split("<rect x=\"-42")[0]}</g>')
+    out += f'<g transform="{tf}">' + "".join(layers) + "</g>"
+    if label and not small:
+        fs = 4.25 if len(label) <= 3 else 3.75 if len(label) == 4 else 3.125
+        tw = len(label) * fs * 0.66
+        bwid, bhei = max(tw + 3.75, 11.5), 5.75
+        top = B - 2.75 - bhei
+        out += f'<rect x="{cx - bwid / 2:.2f}" y="{top:.2f}" width="{bwid:.2f}" height="{bhei}" rx="{bhei / 2}" fill="{NN_BLUE}"/>'
+        out += (f'<text x="{cx:.2f}" y="{top + bhei / 2 + fs * 0.36:.2f}" text-anchor="middle" font-family="Noto Sans, Inter, DejaVu Sans, sans-serif" '
+                f'font-weight="bold" font-size="{fs}" fill="#ffffff">{label}</text>')
+    return out
+
+NN_ACTIVE = lambda: FARBE and MEDIEN == "neonote"
 
 def page(name):
     """Dateityp-Symbol. Damit man die Typen auch in der kleinen Listenansicht (16 px) erkennt:
@@ -256,18 +338,27 @@ PLACES = {**PLACES_EXTRA, "start-here": "tiles", "start-here-kde": "tiles", "sta
 def main():
     if OUT.exists():
         shutil.rmtree(OUT)
+    media = {**{n: ("audio", l) for n, l in AUDIO_LABELS.items()}, **{n: ("video", l) for n, l in VIDEO_LABELS.items()}} if NN_ACTIVE() else {}
     for sub, table in (("apps", APPS), ("places", PLACES), ("devices", DEVICES), ("mimetypes", MIMETYPES)):
         d = OUT / "scalable" / sub
         d.mkdir(parents=True)
         for name, glyph in table.items():
+            if sub == "mimetypes" and name in media:
+                continue
             (d / f"{name}.svg").write_text(svg(GLYPHS[glyph]))
+    if media:
+        for sub, small in (("mimetypes-small", True), ("mimetypes-large", False)):
+            d = OUT / "scalable" / sub
+            d.mkdir(parents=True)
+            for name, (kind, label) in media.items():
+                (d / f"{name}.svg").write_text(svg(nn_media(kind, label, small)))
     (OUT / "index.theme").write_text(f"""[Icon Theme]
 Name=Neo11 Silber
 Comment=Weiß-silberne Programmsymbole passend zu Neo11Menu ({"farbige Ordner und Dateitypen" if FARBE else "alles silbern"}, Symbolgröße {PERCENT:.0f} %)
 Inherits=breeze-dark,breeze,hicolor
 Example=folder
 DisplayDepth=32
-Directories=scalable/apps,scalable/places,scalable/devices,scalable/mimetypes
+Directories=scalable/apps,scalable/places,scalable/devices,scalable/mimetypes{",scalable/mimetypes-small,scalable/mimetypes-large" if NN_ACTIVE() else ""}
 
 [scalable/apps]
 Size=48
@@ -296,7 +387,21 @@ MinSize=8
 MaxSize=512
 Type=Scalable
 Context=MimeTypes
-""")
+""" + ("""
+[scalable/mimetypes-small]
+Size=16
+MinSize=8
+MaxSize=31
+Type=Scalable
+Context=MimeTypes
+
+[scalable/mimetypes-large]
+Size=48
+MinSize=32
+MaxSize=512
+Type=Scalable
+Context=MimeTypes
+""" if NN_ACTIVE() else ""))
     print(f"{len(APPS) + len(PLACES) + len(DEVICES) + len(MIMETYPES)} Symbole aus {len(GLYPHS)} Motiven erzeugt ({PERCENT:.0f} %, Stil {"farbe" if FARBE else "silber"}).")
 
 if __name__ == "__main__":
