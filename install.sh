@@ -17,7 +17,7 @@ if [ "$(id -u)" -eq 0 ]; then
 fi
 
 CONF="$HOME/.config/neo11-icons.conf"
-STIL=farbe; SEITE=farbig; MEDIEN=neonote; GROESSE=90
+STIL=farbe; SEITE=farbig; MEDIEN=neonote; BILDER=neo11; GROESSE=90
 # alte Merker übernehmen
 [ -f "$HOME/.config/neo11-silber-groesse" ] && GROESSE="$(cat "$HOME/.config/neo11-silber-groesse")"
 [ -f "$HOME/.config/neo11-silber-stil" ] && STIL="$(cat "$HOME/.config/neo11-silber-stil")"
@@ -33,6 +33,8 @@ for arg in "$@"; do
     --blatt-klein) SEITE=klein ;;
     --medien-neonote) MEDIEN=neonote ;;
     --medien-normal) MEDIEN=normal ;;
+    --bilder-neo11) BILDER=neo11 ;;
+    --bilder-normal) BILDER=normal ;;
     *) GROESSE="$arg" ;;
   esac
 done
@@ -42,7 +44,10 @@ if ! [[ "$GROESSE" =~ ^[0-9]+$ ]] || [ "$GROESSE" -lt 40 ] || [ "$GROESSE" -gt 1
 fi
 
 mkdir -p "$HOME/.config"
-printf 'STIL=%s\nSEITE=%s\nMEDIEN=%s\nGROESSE=%s\n' "$STIL" "$SEITE" "$MEDIEN" "$GROESSE" > "$CONF"
+# weitere Schlüssel (z. B. navigation=neo11 aus Neo Settings) behalten
+EXTRA="$( [ -f "$CONF" ] && grep -vE '^(STIL|SEITE|MEDIEN|BILDER|GROESSE)=' "$CONF" || true )"
+printf 'STIL=%s\nSEITE=%s\nMEDIEN=%s\nBILDER=%s\nGROESSE=%s\n' "$STIL" "$SEITE" "$MEDIEN" "$BILDER" "$GROESSE" > "$CONF"
+[ -n "$EXTRA" ] && printf '%s\n' "$EXTRA" >> "$CONF"
 rm -f "$HOME/.config/neo11-silber-groesse" "$HOME/.config/neo11-silber-stil"
 
 # Werkzeuge ablegen, damit Neo Settings das Theme später neu erzeugen kann

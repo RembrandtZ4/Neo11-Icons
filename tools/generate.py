@@ -161,6 +161,7 @@ def folder(name):
     return base + em(body, 16, 19.6, 0.95)
 SEITE = os.environ.get("NEO11_SEITE", "farbig")   # farbig | gross | klein (alter Stil)
 MEDIEN = os.environ.get("NEO11_MEDIEN", "neonote") # neonote | normal – Musik/Video im Look von NeoNote
+BILDER = os.environ.get("NEO11_BILDER", "neo11")   # neo11 | normal – Bilder im selben Stil (Rahmen, Formatkürzel)
 
 # ── NeoNote-Look für Musik und Video ─────────────────────────────────────────
 # Wie die Dateisymbole von NeoNote: helles Blatt, Doppelnote bzw. Filmstreifen als blaue
@@ -192,6 +193,15 @@ VIDEO_LABELS = {
  "video-mpeg": "MPG", "video-mp2t": "TS", "video-3gpp": "3GP", "video-ogg": "OGV", "video-dv": "DV", "video-x-generic": "",
 }
 
+IMAGE_LABELS = {
+ "image-jpeg": "JPG", "image-png": "PNG", "image-webp": "WEBP", "image-gif": "GIF", "image-svg+xml": "SVG",
+ "image-bmp": "BMP", "image-tiff": "TIFF", "image-heif": "HEIC", "image-heic": "HEIC", "image-avif": "AVIF",
+ "image-x-xcf": "XCF", "image-vnd.adobe.photoshop": "PSD", "image-x-psd": "PSD", "image-x-icon": "ICO",
+ "image-vnd.microsoft.icon": "ICO", "image-jxl": "JXL", "image-x-canon-cr2": "RAW", "image-x-nikon-nef": "RAW",
+ "image-x-sony-arw": "RAW", "image-x-adobe-dng": "DNG", "image-x-dcraw": "RAW", "image-x-generic": "",
+}
+NN_IMAGE = "#1fa9d8"      # Bilder: türkisblau (eigener Entwurf, passend zur Bild-Farbe #2fb8e0)
+
 def nn_media(kind, label, small):
     """Ein Medien-Dateisymbol im NeoNote-Stil (32er-Raster)."""
     if small:
@@ -210,10 +220,18 @@ def nn_media(kind, label, small):
     out += f'<path d="{ear_d}" fill="url(#nne)" stroke="#b9c1cc" stroke-width="{sw}" stroke-linejoin="round"/>'
     cx = (L + R) / 2
     cy = 16.75 if (small or not label) else 13.5
+    col = NN_IMAGE if kind == "image" else NN_BLUE
     if kind == "audio":
         bx, by, bw, bh = NN_NOTE_BOX
         target = 18.75 if small else 14.0
         shape = f'<path d="{NN_NOTE_D}"/><path d="{NN_NOTE_INNER}"/>'
+    elif kind == "image":
+        # Bilderrahmen mit Bergen und Sonne
+        bx, by, bw, bh = (-50.0, -39.0, 100.0, 78.0)
+        target = 21.0 if small else 16.0
+        shape = ('<rect x="-50" y="-39" width="100" height="78" rx="12"/>'
+                 '<path d="M-40 27 L-12 -4 L6 14 L18 2 L40 27"/>'
+                 '<circle cx="20" cy="-16" r="9"/>')
     else:
         bx, by, bw, bh = NN_FILM_BOX
         target = 21.0 if small else 16.0
@@ -223,20 +241,21 @@ def nn_media(kind, label, small):
     layers = []
     if not small:
         for w, a in ((1.75, .07), (1.125, .12), (0.75, .18)):
-            layers.append(f'<g fill="none" stroke="{NN_BLUE}" stroke-opacity="{a}" stroke-width="{w / k:.2f}" stroke-linecap="round" stroke-linejoin="round">{shape}</g>')
+            layers.append(f'<g fill="none" stroke="{col}" stroke-opacity="{a}" stroke-width="{w / k:.2f}" stroke-linecap="round" stroke-linejoin="round">{shape}</g>')
     tube = (1.125 if small else 0.65) / k
-    layers.append(f'<g fill="none" stroke="{NN_BLUE}" stroke-width="{tube:.2f}" stroke-linecap="round" stroke-linejoin="round">{shape}</g>')
+    layers.append(f'<g fill="none" stroke="{col}" stroke-width="{tube:.2f}" stroke-linecap="round" stroke-linejoin="round">{shape}</g>')
     if kind == "video":
         layers.append(f'<polygon points="{NN_FILM_TRI}" fill="{NN_BLUE}"/>')
     if not small:
-        layers.append(f'<g fill="none" stroke="#ffffff" stroke-opacity=".67" stroke-width="{0.175 / k:.2f}" stroke-linejoin="round">{shape.split("<path d=\"" + NN_NOTE_INNER)[0] if kind == "audio" else shape.split("<rect x=\"-42")[0]}</g>')
+        hl = shape.split("<path d=\"" + NN_NOTE_INNER)[0] if kind == "audio" else shape.split("<rect x=\"-42")[0]
+        layers.append(f'<g fill="none" stroke="#ffffff" stroke-opacity=".67" stroke-width="{0.175 / k:.2f}" stroke-linejoin="round">{hl}</g>')
     out += f'<g transform="{tf}">' + "".join(layers) + "</g>"
     if label and not small:
         fs = 4.25 if len(label) <= 3 else 3.75 if len(label) == 4 else 3.125
         tw = len(label) * fs * 0.66
         bwid, bhei = max(tw + 3.75, 11.5), 5.75
         top = B - 2.75 - bhei
-        out += f'<rect x="{cx - bwid / 2:.2f}" y="{top:.2f}" width="{bwid:.2f}" height="{bhei}" rx="{bhei / 2}" fill="{NN_BLUE}"/>'
+        out += f'<rect x="{cx - bwid / 2:.2f}" y="{top:.2f}" width="{bwid:.2f}" height="{bhei}" rx="{bhei / 2}" fill="{col}"/>'
         out += (f'<text x="{cx:.2f}" y="{top + bhei / 2 + fs * 0.36:.2f}" text-anchor="middle" font-family="Noto Sans, Inter, DejaVu Sans, sans-serif" '
                 f'font-weight="bold" font-size="{fs}" fill="#ffffff">{label}</text>')
     return out
@@ -355,7 +374,8 @@ PLACES = {**PLACES_EXTRA, "start-here": "tiles", "start-here-kde": "tiles", "sta
 def main():
     if OUT.exists():
         shutil.rmtree(OUT)
-    media = {**{n: ("audio", l) for n, l in AUDIO_LABELS.items()}, **{n: ("video", l) for n, l in VIDEO_LABELS.items()}} if NN_ACTIVE() else {}
+    media = {**{n: ("audio", l) for n, l in AUDIO_LABELS.items()}, **{n: ("video", l) for n, l in VIDEO_LABELS.items()},
+             **({n: ("image", l) for n, l in IMAGE_LABELS.items()} if BILDER == "neo11" else {})} if NN_ACTIVE() else {}
     for sub, table in (("apps", APPS), ("places", PLACES), ("devices", DEVICES), ("mimetypes", MIMETYPES)):
         d = OUT / "scalable" / sub
         d.mkdir(parents=True)
