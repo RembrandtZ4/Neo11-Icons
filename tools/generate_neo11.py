@@ -167,8 +167,7 @@ PLACES["document-open-recent"] = svg64(f'<circle cx="32" cy="32" r="26" fill="{B
 PLACES["network-workgroup"] = svg64(f'<circle cx="32" cy="32" r="26" fill="{BLUE}"/>'
                                     '<g fill="none" stroke="#fff" stroke-width="3"><ellipse cx="32" cy="32" rx="11" ry="26"/>'
                                     '<path d="M6 32 H58 M10 19 H54 M10 45 H54 M32 6 V58"/></g>')
-PLACES["start-here"] = svg64(f'<rect x="8" y="8" width="22" height="22" fill="{BLUE}"/><rect x="34" y="8" width="22" height="22" fill="{BLUE}"/>'
-                             f'<rect x="8" y="34" width="22" height="22" fill="{BLUE}"/><rect x="34" y="34" width="22" height="22" fill="{BLUE}"/>')
+PLACES["start-here"] = svg64("".join(f'<rect x="{8 + c * 17}" y="{8 + r * 17}" width="14" height="14" fill="{BLUE}"/>' for r in range(3) for c in range(3)))
 PLACES["bookmarks"] = svg64(f'<path d="M16 6 H48 V58 L32 46 L16 58 Z" fill="{BLUE}"/>')
 PLACES["favorites"] = PLACES["bookmarks"]
 PLACES["folder-favorites"] = folder(fill_motif('<path d="M0 -9 L2.6 -3 L9 -2.6 L4 1.6 L5.6 8 L0 4.5 L-5.6 8 L-4 1.6 L-9 -2.6 L-2.6 -3 Z"/>'))
@@ -180,10 +179,9 @@ def ssd(root=False):
     b = (f'<rect x="4" y="16" width="56" height="32" fill="{GRAPH}"/><rect x="10" y="22" width="28" height="20" fill="{FOLD}"/>'
          '<rect x="14" y="27" width="15" height="2.6" fill="#8a929d"/><rect x="14" y="33" width="20" height="2.6" fill="#8a929d"/>'
          f'<rect x="43" y="39" width="12" height="3" fill="{BLUE}"/><rect x="49" y="22" width="5" height="5" fill="{LED}"/>')
-    if root:   # Systemlaufwerk: kleines Fenster-Raster statt Etikett-Strichen
-        b = (f'<rect x="4" y="16" width="56" height="32" fill="{GRAPH}"/><rect x="10" y="22" width="28" height="20" fill="{FOLD}"/>'
-             f'<rect x="16" y="25" width="7" height="6.5" fill="{BLUE}"/><rect x="25" y="25" width="7" height="6.5" fill="{BLUE}"/>'
-             f'<rect x="16" y="33.5" width="7" height="6.5" fill="{BLUE}"/><rect x="25" y="33.5" width="7" height="6.5" fill="{BLUE}"/>'
+    if root:   # Systemlaufwerk: Etikett mit „/“ (Wurzelverzeichnis) statt Strichen
+        b = (f'<rect x="4" y="16" width="56" height="32" fill="{GRAPH}"/><rect x="10" y="22" width="28" height="20" fill="{BLUE}"/>'
+             '<path d="M28 25 L20 39" stroke="#fff" stroke-width="3.5" stroke-linecap="butt"/>'
              f'<rect x="43" y="39" width="12" height="3" fill="{BLUE}"/><rect x="49" y="22" width="5" height="5" fill="{LED}"/>')
     return svg64(b)
 
