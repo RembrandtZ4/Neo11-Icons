@@ -7,7 +7,7 @@ Bedienelemente = feine eckige Striche, Farbe über die KDE-Farbklasse „ColorSc
 selbst passend um; ohne KDE gilt die eingetragene Farbe).
 
 Aufruf:  python3 tools/generate_neo11.py            → schreibt Neo11/ und Neo11-Dark/ ins Repo
-Die Kürzel auf den Bändern werden mit fontTools aus Inter ExtraBold in Pfade umgewandelt – die fertigen
+Die Kürzel auf den Bändern werden mit fontTools aus Inter Bold in Pfade umgewandelt – die fertigen
 SVG-Dateien brauchen also keine Schrift. Zum Erzeugen wird Inter nur auf dem Rechner des Entwicklers gebraucht.
 """
 import math, os, pathlib, shutil, sys
@@ -31,13 +31,13 @@ def _font():
     global _FONT
     if _FONT is None:
         from fontTools.ttLib import TTFont
-        for p in ("/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf", "/usr/share/fonts/OTF/Inter-ExtraBold.otf",
-                  "/usr/share/fonts/inter/Inter-ExtraBold.otf"):
+        for p in ("/usr/share/fonts/opentype/inter/Inter-Bold.otf", "/usr/share/fonts/OTF/Inter-Bold.otf",
+                  "/usr/share/fonts/inter/Inter-Bold.otf"):
             if os.path.exists(p):
                 _FONT = TTFont(p)
                 break
         else:
-            sys.exit("Inter ExtraBold nicht gefunden (nur zum Erzeugen nötig)")
+            sys.exit("Inter Bold nicht gefunden (nur zum Erzeugen nötig)")
     return _FONT
 
 
@@ -273,38 +273,38 @@ DEVICES = {
 }
 
 # ------------------------------------------------------------------------------------------------ Dateitypen
-G_LINES = lambda c: (f'<g fill="{c}" opacity=".5"><rect x="18" y="14" width="22" height="2.6"/><rect x="18" y="20" width="28" height="2.6"/>'
-                     f'<rect x="18" y="26" width="18" height="2.6"/><rect x="18" y="32" width="25" height="2.6"/></g>')
-G_CODE = lambda c: (f'<g fill="none" stroke="{c}" stroke-width="2.6" opacity=".75"><path d="M24 14 L18 21 L24 28 M36 14 L42 21 L36 28"/></g>')
-G_TERM = lambda c: (f'<g fill="none" stroke="{c}" stroke-width="2.6" opacity=".75"><path d="M18 14 L25 20 L18 26 M28 30 H40"/></g>')
-G_ZIP = lambda c: (f'<g fill="{c}" opacity=".75">' + "".join(
-    f'<rect x="{28 if i % 2 else 31}" y="{8 + i * 4}" width="3" height="3"/>' for i in range(7)) + '</g>')
-G_TABLE = lambda c: (f'<g fill="none" stroke="{c}" stroke-width="2" opacity=".75"><rect x="18" y="13" width="26" height="21"/>'
+G_LINES = lambda c: (f'<g fill="{c}" opacity=".45"><rect x="18" y="14" width="20" height="1.8"/><rect x="18" y="19" width="26" height="1.8"/>'
+                     f'<rect x="18" y="24" width="17" height="1.8"/><rect x="18" y="29" width="23" height="1.8"/><rect x="18" y="34" width="14" height="1.8"/></g>')
+G_CODE = lambda c: (f'<g fill="none" stroke="{c}" stroke-width="1.9" opacity=".75"><path d="M24 15 L18.5 21 L24 27 M36 15 L41.5 21 L36 27 M32 13 L28 29"/></g>')
+G_TERM = lambda c: (f'<g fill="none" stroke="{c}" stroke-width="1.9" opacity=".75"><path d="M18 14 L25 20 L18 26 M28 30 H40"/></g>')
+G_ZIP = lambda c: (f'<g fill="{c}" opacity=".7">' + "".join(
+    f'<rect x="{29.5 if i % 2 else 32}" y="{8 + i * 3.6}" width="2.5" height="2.5"/>' for i in range(8)) + '</g>')
+G_TABLE = lambda c: (f'<g fill="none" stroke="{c}" stroke-width="1.5" opacity=".75"><rect x="18" y="13" width="26" height="21"/>'
                      '<path d="M18 20 H44 M18 27 H44 M27 13 V34"/></g>')
 G_SLIDE = lambda c: (f'<g fill="{c}" opacity=".75"><rect x="18" y="24" width="6" height="10"/><rect x="27" y="16" width="6" height="18"/>'
                      '<rect x="36" y="20" width="6" height="14"/></g>')
 G_IMAGE = lambda c: (f'<g fill="{c}" opacity=".75"><path d="M17 34 L26 22 L33 30 L37 25 L45 34 Z"/><rect x="36" y="13" width="5" height="5"/></g>')
-G_NOTE = lambda c: (f'<g fill="none" stroke="{c}" stroke-width="2.6" opacity=".8"><path d="M27 31 V13 H40 V28"/></g>'
+G_NOTE = lambda c: (f'<g fill="none" stroke="{c}" stroke-width="1.9" opacity=".8"><path d="M27 31 V13 H40 V28"/></g>'
                     f'<g fill="{c}" opacity=".8"><rect x="21" y="28" width="6.5" height="6.5"/><rect x="34" y="25" width="6.5" height="6.5"/></g>')
 G_PLAY = lambda c: f'<path d="M25 13 L40 23 L25 33 Z" fill="{c}" opacity=".8"/>'
-G_DISC = lambda c: (f'<circle cx="31" cy="23" r="11" fill="none" stroke="{c}" stroke-width="2.6" opacity=".75"/>'
+G_DISC = lambda c: (f'<circle cx="31" cy="23" r="11" fill="none" stroke="{c}" stroke-width="1.9" opacity=".75"/>'
                     f'<circle cx="31" cy="23" r="3" fill="{c}" opacity=".75"/>')
 G_GEAR = lambda c: _gear(31, 23, 11, 8.2, c)
-G_BOX = lambda c: (f'<g fill="none" stroke="{c}" stroke-width="2.4" opacity=".75"><path d="M19 17 L31 11 L43 17 V31 L31 37 L19 31 Z M19 17 L31 23 L43 17 M31 23 V37"/></g>')
-G_DB = lambda c: (f'<g fill="none" stroke="{c}" stroke-width="2.4" opacity=".75"><ellipse cx="31" cy="14" rx="11" ry="4"/>'
+G_BOX = lambda c: (f'<g fill="none" stroke="{c}" stroke-width="1.8" opacity=".75"><path d="M19 17 L31 11 L43 17 V31 L31 37 L19 31 Z M19 17 L31 23 L43 17 M31 23 V37"/></g>')
+G_DB = lambda c: (f'<g fill="none" stroke="{c}" stroke-width="1.8" opacity=".75"><ellipse cx="31" cy="14" rx="11" ry="4"/>'
                   '<path d="M20 14 V32 A11 4 0 0 0 42 32 V14 M20 23 A11 4 0 0 0 42 23"/></g>')
-G_CAL = lambda c: (f'<g fill="none" stroke="{c}" stroke-width="2.4" opacity=".75"><rect x="19" y="14" width="24" height="20"/><path d="M19 20 H43 M25 10 V16 M37 10 V16"/></g>')
+G_CAL = lambda c: (f'<g fill="none" stroke="{c}" stroke-width="1.8" opacity=".75"><rect x="19" y="14" width="24" height="20"/><path d="M19 20 H43 M25 10 V16 M37 10 V16"/></g>')
 G_PERSON = lambda c: (f'<g fill="{c}" opacity=".75"><circle cx="31" cy="18" r="5.5"/><path d="M20 35 V31 A6 6 0 0 1 26 25 H36 A6 6 0 0 1 42 31 V35 Z"/></g>')
-G_BOOK = lambda c: (f'<g fill="none" stroke="{c}" stroke-width="2.4" opacity=".75"><path d="M18 14 H28 A3 3 0 0 1 31 17 V35 A3 3 0 0 0 28 32 H18 Z M44 14 H34 A3 3 0 0 0 31 17 V35 A3 3 0 0 1 34 32 H44 Z"/></g>')
-G_ARROW = lambda c: (f'<g fill="none" stroke="{c}" stroke-width="2.8" opacity=".75"><path d="M31 11 V30 M24 23 L31 30 L38 23 M21 35 H41"/></g>')
-G_QUEST = lambda c: (f'<g fill="none" stroke="{c}" stroke-width="2.8" opacity=".6"><path d="M25 17 A6 6 0 1 1 33 23 Q31 24 31 27 V29"/></g>'
+G_BOOK = lambda c: (f'<g fill="none" stroke="{c}" stroke-width="1.8" opacity=".75"><path d="M18 14 H28 A3 3 0 0 1 31 17 V35 A3 3 0 0 0 28 32 H18 Z M44 14 H34 A3 3 0 0 0 31 17 V35 A3 3 0 0 1 34 32 H44 Z"/></g>')
+G_ARROW = lambda c: (f'<g fill="none" stroke="{c}" stroke-width="2" opacity=".75"><path d="M31 11 V30 M24 23 L31 30 L38 23 M21 35 H41"/></g>')
+G_QUEST = lambda c: (f'<g fill="none" stroke="{c}" stroke-width="2" opacity=".6"><path d="M25 17 A6 6 0 1 1 33 23 Q31 24 31 27 V29"/></g>'
                      f'<rect x="29.5" y="32" width="3" height="3" fill="{c}" opacity=".6"/>')
-G_LOCK = lambda c: (f'<g fill="none" stroke="{c}" stroke-width="2.6" opacity=".75"><path d="M25 22 V17 A6 6 0 0 1 37 17 V22"/></g>'
+G_LOCK = lambda c: (f'<g fill="none" stroke="{c}" stroke-width="1.9" opacity=".75"><path d="M25 22 V17 A6 6 0 0 1 37 17 V22"/></g>'
                     f'<rect x="21" y="22" width="20" height="13" fill="{c}" opacity=".75"/>')
-G_WEB = lambda c: (f'<g fill="none" stroke="{c}" stroke-width="2.2" opacity=".75"><circle cx="31" cy="23" r="11"/>'
+G_WEB = lambda c: (f'<g fill="none" stroke="{c}" stroke-width="1.7" opacity=".75"><circle cx="31" cy="23" r="11"/>'
                    '<ellipse cx="31" cy="23" rx="4.5" ry="11"/><path d="M20 23 H42"/></g>')
 G_FONT = lambda c: '<g opacity=".75">' + text_path("Aa", 31, 33, 19, c, 0.0) + '</g>'
-G_LINK = lambda c: (f'<g fill="none" stroke="{c}" stroke-width="2.6" opacity=".75"><path d="M26 28 L36 18 M28 15 L32 11 H38 L42 15 V21 L38 25 M34 31 L30 35 H24 L20 31 V25 L24 21"/></g>')
+G_LINK = lambda c: (f'<g fill="none" stroke="{c}" stroke-width="1.9" opacity=".75"><path d="M26 28 L36 18 M28 15 L32 11 H38 L42 15 V21 L38 25 M34 31 L30 35 H24 L20 31 V25 L24 21"/></g>')
 
 
 def _gear(cx, cy, ro, ri, c, teeth=8):
@@ -442,6 +442,263 @@ def mime_small(color, glyph):
     return svg64(page + fold + g + band)
 
 
+# ------------------------------------------------------------------------------------------------ Fassung 2 (24.12.2026)
+# Nach dem ersten Test: normale Ordner bleiben flach und hellgelb, besondere Ordner werden ganz eingefärbt (weißes
+# Motiv), Dateien und Geräte bekommen eine feine Tiefe (zarte Verläufe, Licht von oben, weicher Schatten).
+# Schatten werden ohne SVG-Filter gezeichnet (versetzte, halbdurchsichtige Kopie der Form) – Qt kennt keine Filter.
+
+
+def svg64d(defs, body):
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">'
+            f'<defs>{defs}</defs>{body}</svg>\n')
+
+
+def lg(i, a, b, x2=0, y2=1):
+    return (f'<linearGradient id="{i}" x1="0" y1="0" x2="{x2}" y2="{y2}">'
+            f'<stop offset="0" stop-color="{a}"/><stop offset="1" stop-color="{b}"/></linearGradient>')
+
+
+def rr(x, y, w, h, r):
+    """Pfad eines Rechtecks mit runden Ecken (für Schattenkopien)."""
+    if r <= 0:
+        return f"M{x} {y} H{x + w} V{y + h} H{x} Z"
+    return (f"M{x + r} {y} H{x + w - r} A{r} {r} 0 0 1 {x + w} {y + r} V{y + h - r} A{r} {r} 0 0 1 {x + w - r} {y + h} "
+            f"H{x + r} A{r} {r} 0 0 1 {x} {y + h - r} V{y + r} A{r} {r} 0 0 1 {x + r} {y} Z")
+
+
+def shadow(d, strength=1.0, transform=""):
+    t = f' transform="{transform}"' if transform else ""
+    return (f'<g{t}><path d="{d}" transform="translate(0 1.6)" fill="#000" opacity="{.06 * strength:.3f}"/>'
+            f'<path d="{d}" transform="translate(0 .8)" fill="#000" opacity="{.10 * strength:.3f}"/></g>')
+
+
+def lighten(hexcol, f):
+    h = hexcol.lstrip("#")
+    r, g_, b = (int(h[i:i + 2], 16) for i in (0, 2, 4))
+    return "#%02x%02x%02x" % tuple(round(v + (255 - v) * f) for v in (r, g_, b))
+
+
+def darken(hexcol, f):
+    h = hexcol.lstrip("#")
+    r, g_, b = (int(h[i:i + 2], 16) for i in (0, 2, 4))
+    return "#%02x%02x%02x" % tuple(round(v * (1 - f)) for v in (r, g_, b))
+
+
+# ---------- Ordner: besondere Ordner ganz eingefärbt, weißes Motiv
+FC = {"blue": ("#4f96ff", "#2f78ea"), "sky": ("#3fa9f5", "#1f8ddc"), "indigo": ("#5b7cfa", "#3f60e0"),
+      "teal": ("#22b8b1", "#119a94"), "pink": ("#f2679f", "#d9487f"), "violet": ("#9a7cf6", "#7c5ae6"),
+      "slate": ("#64748b", "#4b5a70"), "cyan": ("#14a8c4", "#0c8aa3"), "green": ("#2fb06e", "#1f8f55"),
+      "orange": ("#f08a3c", "#d96f22"), "amber": ("#f2a516", "#d88b06")}
+
+
+def cfolder(key, m):
+    body, band = FC[key]
+    return svg64(f'<path d="M6 12 H26 L31 18 H58 V53 H6 Z" fill="{body}"/><rect x="6" y="22" width="52" height="3" fill="{band}"/>' + m)
+
+
+def wm(stroke, fill=None, w=2.6, cy=39):
+    return motif(stroke, cy, w, "#ffffff") + (fill_motif(fill, cy, "#ffffff") if fill else "")
+
+
+M_STAR = '<path d="M0 -9 L2.6 -3 L9 -2.6 L4 1.6 L5.6 8 L0 4.5 L-5.6 8 L-4 1.6 L-9 -2.6 L-2.6 -3 Z"/>'
+for names, key, mot in [
+        (("user-home", "folder-home", "go-home-folder"), "blue", wm(M_HOME, w=2.8)),
+        (("folder-download", "folder-downloads"), "sky", wm(M_DL, w=2.8)),
+        (("folder-documents", "folder-text"), "indigo", wm(M_DOC)),
+        (("folder-pictures", "folder-images"), "teal", wm(M_PIC, M_PIC_F)),
+        (("folder-music", "folder-sound"), "pink", wm(M_MUS, M_MUS_F, 2.7)),
+        (("folder-videos", "folder-video"), "violet", wm(M_VID, M_VID_F)),
+        (("user-desktop", "folder-desktop"), "slate", wm(M_DESK)),
+        (("folder-templates",), "slate", wm(M_TPL)),
+        (("folder-recent",), "slate", wm(M_RECENT)),
+        (("folder-network", "folder-remote"), "cyan", wm(M_NET, w=2.4)),
+        (("folder-cloud",), "sky", wm(M_CLOUD)),
+        (("folder-git",), "orange", wm(M_GIT, w=2.4)),
+        (("folder-publicshare", "folder-public"), "green", wm(M_PUB, w=2.4)),
+        (("folder-games",), "green", wm(M_GAMES, M_GAMES_F)),
+        (("folder-development",), "green", wm('<path d="M-4 -6 L-10 0 L-4 6 M4 -6 L10 0 L4 6"/>')),
+        (("folder-favorites",), "amber", fill_motif(M_STAR, 39, "#ffffff"))]:
+    for n in names:
+        PLACES[n] = cfolder(key, mot)
+
+# ---------- Papierkorb, Zuletzt, Netzwerk mit feiner Tiefe
+
+
+def trash2(full):
+    d = lg("tb", "#f4f6f9", "#cdd3db") + lg("tl", "#aeb6c0", "#8d96a2") + lg("pp", "#ffffff", "#e9edf2")
+    body_d = "M15 21 H49 L46.5 57 a2 2 0 0 1-2 1.8 H19.5 a2 2 0 0 1-2-1.8 Z"
+    out = ""
+    if full:
+        out += (shadow("M19 20 L25 4 L37 8.5 L32 20 Z", .8) + '<path d="M19 20 L25 4 L37 8.5 L32 20 Z" fill="url(#pp)" stroke="#d3d9e1" stroke-width=".8"/>'
+                + '<path d="M30 20 L43 7 L51.5 15.5 L45 20 Z" fill="#ffd966"/>')
+    out += (shadow(body_d) + f'<path d="{body_d}" fill="url(#tb)" stroke="#b3bbc5" stroke-width=".8"/>'
+            + '<g fill="#8d96a2" opacity=".45"><rect x="22.5" y="27" width="2.4" height="24" rx="1.2"/><rect x="30.8" y="27" width="2.4" height="24" rx="1.2"/>'
+              '<rect x="39.1" y="27" width="2.4" height="24" rx="1.2"/></g>'
+            + shadow(rr(12, 14, 40, 6, 1.5), .8) + f'<path d="{rr(12, 14, 40, 6, 1.5)}" fill="url(#tl)"/>'
+            + f'<path d="{rr(26, 9.5, 12, 5, 1.2)}" fill="url(#tl)"/>')
+    return svg64d(d, out)
+
+
+PLACES["user-trash"] = trash2(False)
+PLACES["user-trash-full"] = trash2(True)
+
+
+def round_badge(inner, c1="#5aa2ff", c2="#2b6fe0"):
+    return svg64d(lg("bg", c1, c2), shadow("M32 6 A26 26 0 1 1 31.99 6 Z") + '<circle cx="32" cy="32" r="26" fill="url(#bg)"/>'
+                  '<path d="M10 25 A23 23 0 0 1 54 25" fill="none" stroke="#fff" stroke-width="1" opacity=".25"/>' + inner)
+
+
+PLACES["document-open-recent"] = round_badge('<path d="M32 16 V32 L43 39" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>')
+PLACES["network-workgroup"] = round_badge('<g fill="none" stroke="#fff" stroke-width="2.6"><ellipse cx="32" cy="32" rx="11" ry="25"/>'
+                                          '<path d="M7 32 H57 M11 19.5 H53 M11 44.5 H53 M32 7 V57"/></g>', "#2fc0d8", "#0c8aa3")
+
+# ---------- Geräte mit feiner Tiefe
+DRV = lg("dt", "#fafbfc", "#e1e5ea") + lg("db", "#c3c9d1", "#a7afb9") + lg("dl", "#454c57", "#2c323a") + lg("ac", "#4f96ff", "#2b6fe0")
+
+
+def drive2(kind):
+    top_d, bot_d = rr(5, 19, 54, 21, 2), "M5 37.5 H59 V43.5 A2 2 0 0 1 57 45.5 H7 A2 2 0 0 1 5 43.5 Z"
+    b = (shadow("M5 21 A2 2 0 0 1 7 19 H57 A2 2 0 0 1 59 21 V43.5 A2 2 0 0 1 57 45.5 H7 A2 2 0 0 1 5 43.5 Z")
+         + f'<path d="{top_d}" fill="url(#dt)"/><path d="{bot_d}" fill="url(#db)"/>'
+         '<rect x="5" y="37.3" width="54" height=".7" fill="#fff" opacity=".6"/>'
+         '<rect x="7" y="19.6" width="50" height=".7" fill="#fff"/>'
+         '<rect x="50.5" y="40.8" width="5" height="1.6" fill="#3fd174"/>')
+    if kind == "ssd":
+        b += ('<rect x="10" y="23" width="24" height="10" rx="1" fill="url(#dl)"/>'
+              '<rect x="13" y="26.2" width="11" height="1.4" fill="#8d96a3"/><rect x="13" y="29.2" width="16" height="1.4" fill="#8d96a3"/>')
+    elif kind == "root":
+        b += '<rect x="10" y="23" width="24" height="10" rx="1" fill="url(#ac)"/><path d="M24 24.8 L20 31.2" stroke="#fff" stroke-width="1.9"/>'
+    elif kind == "hdd":
+        b += '<rect x="10" y="40.8" width="13" height="1.6" fill="#eef1f4"/>'
+    elif kind == "removable":
+        b += '<rect x="10" y="23" width="24" height="10" rx="1" fill="#f08a3c"/><path d="M22 25 L26.5 29 H17.5 Z M17.5 30.5 H26.5" fill="#fff" stroke="#fff" stroke-width=".8"/>'
+    return svg64d(DRV, b)
+
+
+def usb2():
+    d = lg("us", "#f0f3f6", "#c3cad3", 1, 0) + lg("ub", "#4f96ff", "#2b64d4", 1, 0)
+    body = rr(21, 17, 22, 42, 3)
+    return svg64d(d, shadow(body, 1, "rotate(-35 32 32)") + shadow(rr(25.5, 4, 13, 14, 1), .7, "rotate(-35 32 32)")
+                  + '<g transform="rotate(-35 32 32)"><rect x="25.5" y="4" width="13" height="14" rx="1" fill="url(#us)"/>'
+                  '<rect x="28.6" y="8" width="2.2" height="2.6" fill="#7d8794"/><rect x="33.2" y="8" width="2.2" height="2.6" fill="#7d8794"/>'
+                  f'<path d="{body}" fill="url(#ub)"/><rect x="23" y="19" width="2.2" height="38" rx="1.1" fill="#fff" opacity=".16"/></g>')
+
+
+def monitor2():
+    d = lg("bz", "#434a55", "#272c33") + lg("sc", "#62a8ff", "#2d6fdc", 1, 1) + lg("st", "#d3d8df", "#a9b1bb")
+    return svg64d(d, shadow(rr(5, 9, 54, 35, 2)) + shadow(rr(19, 50.5, 26, 3, 1.5), .7)
+                  + f'<path d="{rr(5, 9, 54, 35, 2)}" fill="url(#bz)"/><rect x="7.5" y="11.5" width="49" height="30" fill="url(#sc)"/>'
+                  '<path d="M7.5 11.5 H33 L20 41.5 H7.5 Z" fill="#fff" opacity=".1"/>'
+                  '<path d="M28 44 H36 L37 51 H27 Z" fill="url(#st)"/><rect x="19" y="50.5" width="26" height="3" rx="1.5" fill="url(#st)"/>')
+
+
+def laptop2():
+    d = lg("bz", "#434a55", "#272c33") + lg("sc", "#62a8ff", "#2d6fdc", 1, 1) + lg("st", "#e3e7ec", "#b4bcc6")
+    base = "M3 44 H61 V46.5 A2.5 2.5 0 0 1 58.5 49 H5.5 A2.5 2.5 0 0 1 3 46.5 Z"
+    return svg64d(d, shadow(rr(9, 12, 46, 32, 2)) + shadow(base)
+                  + f'<path d="{rr(9, 12, 46, 32, 2)}" fill="url(#bz)"/><rect x="11.5" y="14.5" width="41" height="27" fill="url(#sc)"/>'
+                  '<path d="M11.5 14.5 H34 L22 41.5 H11.5 Z" fill="#fff" opacity=".1"/>'
+                  f'<path d="{base}" fill="url(#st)"/><rect x="26" y="44" width="12" height="1.6" rx=".8" fill="#9aa3ae"/>')
+
+
+def phone2():
+    d = lg("bz", "#434a55", "#272c33") + lg("sc", "#62a8ff", "#2d6fdc", 1, 1)
+    return svg64d(d, shadow(rr(18, 4, 28, 56, 4)) + f'<path d="{rr(18, 4, 28, 56, 4)}" fill="url(#bz)"/>'
+                  '<rect x="20.5" y="9" width="23" height="44" rx="1" fill="url(#sc)"/>'
+                  '<path d="M20.5 9 H38 L25 53 H20.5 Z" fill="#fff" opacity=".1"/><rect x="28" y="55.5" width="8" height="2" rx="1" fill="#6b737e"/>')
+
+
+def server2():
+    out = ""
+    for i, y in enumerate((7, 25, 43)):
+        out += (shadow(rr(8, y, 48, 15, 2)) + f'<path d="{rr(8, y, 48, 15, 2)}" fill="url(#dt)"/>'
+                f'<rect x="10" y="{y + .6}" width="44" height=".7" fill="#fff"/>'
+                f'<rect x="13" y="{y + 6}" width="18" height="2.4" rx="1.2" fill="#aab3be"/>'
+                f'<rect x="46" y="{y + 6}" width="5" height="2.4" rx="1.2" fill="{"#3fd174" if i == 0 else "#4f96ff"}"/>')
+    return svg64d(DRV, out)
+
+
+def optical2():
+    d = ('<radialGradient id="dg" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ffffff"/>'
+         '<stop offset=".55" stop-color="#dfe4ea"/><stop offset="1" stop-color="#b4bcc6"/></radialGradient>'
+         + lg("sh1", "#bfe3ff", "#f5d0ff", 1, 1))
+    return svg64d(d, shadow("M32 5 A27 27 0 1 1 31.99 5 Z") + '<circle cx="32" cy="32" r="27" fill="url(#dg)" stroke="#aab3be" stroke-width=".8"/>'
+                  '<path d="M32 5 A27 27 0 0 1 59 32 H45 A13 13 0 0 0 32 19 Z" fill="url(#sh1)" opacity=".55"/>'
+                  '<circle cx="32" cy="32" r="9" fill="#c9cfd7" stroke="#9aa3ae" stroke-width=".8"/><circle cx="32" cy="32" r="3.6" fill="#ffffff"/>')
+
+
+def sdcard2():
+    d = lg("bz", "#434a55", "#272c33") + lg("ac", "#4f96ff", "#2b6fe0")
+    body = "M18 4 H40 L50 14 V58 A2 2 0 0 1 48 60 H18 A2 2 0 0 1 16 58 V6 A2 2 0 0 1 18 4 Z"
+    return svg64d(d, shadow(body) + f'<path d="{body}" fill="url(#bz)"/>'
+                  + "".join(f'<rect x="{20.5 + i * 6}" y="8" width="3.4" height="9" rx=".6" fill="#e6b84a"/>' for i in range(4))
+                  + '<rect x="20" y="29" width="26" height="18" rx="1.2" fill="url(#ac)"/>')
+
+
+def wired2():
+    d = DRV + lg("bz", "#434a55", "#272c33")
+    out = ""
+    for x, y in ((20, 6), (6, 40), (40, 40)):
+        out += shadow(rr(x, y, 18 if y > 20 else 24, 16, 2)) + f'<path d="{rr(x, y, 18 if y > 20 else 24, 16, 2)}" fill="url(#bz)"/>'
+    return svg64d(d, out + '<path d="M32 22 V31 M15 40 V31 H49 V40" fill="none" stroke="#4f96ff" stroke-width="3"/>')
+
+
+for names, s_ in [(("drive-harddisk",), drive2("hdd")),
+                  (("drive-harddisk-solidstate",), drive2("ssd")),
+                  (("drive-harddisk-root", "drive-harddisk-system"), drive2("root")),
+                  (("drive-removable-media",), drive2("removable")),
+                  (("drive-removable-media-usb", "drive-removable-media-usb-pendrive", "media-removable"), usb2()),
+                  (("media-flash", "media-flash-sd-mmc", "media-flash-memory-stick"), sdcard2()),
+                  (("drive-optical", "media-optical", "media-optical-cd", "media-optical-dvd", "media-optical-data"), optical2()),
+                  (("computer", "video-display"), monitor2()), (("computer-laptop",), laptop2()),
+                  (("phone", "smartphone"), phone2()), (("network-server", "network-server-database"), server2()),
+                  (("network-wired",), wired2())]:
+    for n in names:
+        DEVICES[n] = s_
+
+# kleine Fassungen (bis 31 px): kräftige Kontur statt zarter Kanten, damit Laufwerke in Listen nicht verblassen
+
+
+def drive_small(kind):
+    b = (f'<path d="{rr(5, 18, 54, 28, 3)}" fill="#e9edf1" stroke="#7d8794" stroke-width="3"/>'
+         '<rect x="6.5" y="37" width="51" height="7.5" fill="#b9c1cb"/>'
+         '<rect x="47" y="39.3" width="7" height="3" fill="#2fbf68"/>')
+    if kind == "ssd":
+        b += '<rect x="11" y="23" width="25" height="10" fill="#3a414b"/>'
+    elif kind == "root":
+        b += '<rect x="11" y="23" width="25" height="10" fill="#2f78ea"/><path d="M26 24.5 L21 31.5" stroke="#fff" stroke-width="2.6"/>'
+    elif kind == "removable":
+        b += '<rect x="11" y="23" width="25" height="10" fill="#f08a3c"/>'
+    return svg64(b)
+
+
+DEVICES_SMALL = {"drive-harddisk": drive_small("hdd"), "drive-harddisk-solidstate": drive_small("ssd"),
+                 "drive-harddisk-root": drive_small("root"), "drive-harddisk-system": drive_small("root"),
+                 "drive-removable-media": drive_small("removable")}
+
+# ---------- Dateitypen mit feiner Tiefe
+PAGE_D = "M14 5.5 H39 L51.5 18 V57 A1.5 1.5 0 0 1 50 58.5 H14 A1.5 1.5 0 0 1 12.5 57 V7 A1.5 1.5 0 0 1 14 5.5 Z"
+DOCD = lg("pg", "#ffffff", "#f1f3f6") + lg("fo", "#eceff3", "#d2d8e0", 1, 1)
+
+
+def mime_large(label, color, glyph):
+    band = ""
+    if label:
+        size = {1: 9.5, 2: 9, 3: 8.4, 4: 7}.get(len(label), 5.9)
+        band = (shadow(rr(9, 41, 36, 12, 1.5), .9) + f'<path d="{rr(9, 41, 36, 12, 1.5)}" fill="url(#bd)"/>'
+                + text_path(label, 27, 50 - (8.4 - size) * .4, size, "#fff", 0.06))
+    return svg64d(DOCD + lg("bd", lighten(color, .14), darken(color, .08)),
+                  shadow(PAGE_D) + f'<path d="{PAGE_D}" fill="url(#pg)" stroke="#d9dee5" stroke-width=".8"/>'
+                  '<path d="M39 5.5 V16.5 A1.5 1.5 0 0 0 40.5 18 H51.5 Z" fill="url(#fo)"/>' + glyph(color) + band)
+
+
+def mime_small(color, glyph):
+    page = f'<path d="{PAGE_D}" fill="url(#pg)" stroke="#aeb7c2" stroke-width="2.4"/>'
+    g = f'<g transform="translate(32 24) scale(1.15) translate(-31 -23)">{glyph(color)}</g>'
+    band = f'<rect x="13.7" y="43" width="36.6" height="14.3" fill="{color}"/>'
+    return svg64d(DOCD, page + '<path d="M39 5.5 V16.5 A1.5 1.5 0 0 0 40.5 18 H51.5 Z" fill="#d2d8e0"/>' + g + band)
+
+
 # ------------------------------------------------------------------------------------------------ Bedienelemente
 A = {
     "edit-cut": '<rect x="2.5" y="9.5" width="4" height="4"/><rect x="9.5" y="9.5" width="4" height="4"/><path d="M6.5 9.5 L11.5 2 M9.5 9.5 L4.5 2"/>',
@@ -563,7 +820,7 @@ Comment=Flache, eckige Symbole für Neo Explorer und KDE Plasma – gelbe Ordner
 Inherits={inherits}
 Example=folder
 DisplayDepth=32
-Directories=scalable/actions,scalable/places,scalable/devices,scalable/mimetypes,scalable/mimetypes-small
+Directories=scalable/actions,scalable/places,scalable/devices,scalable/devices-small,scalable/mimetypes,scalable/mimetypes-small
 
 [scalable/actions]
 Size=16
@@ -583,6 +840,13 @@ Context=Places
 Size=64
 MinSize=8
 MaxSize=512
+Type=Scalable
+Context=Devices
+
+[scalable/devices-small]
+Size=16
+MinSize=8
+MaxSize=31
 Type=Scalable
 Context=Devices
 
@@ -606,7 +870,7 @@ def write_theme(name, mode):
     out = ROOT / name
     if out.exists():
         shutil.rmtree(out)
-    for d in ("actions", "places", "devices", "mimetypes", "mimetypes-small"):
+    for d in ("actions", "places", "devices", "devices-small", "mimetypes", "mimetypes-small"):
         (out / "scalable" / d).mkdir(parents=True)
     inherits = "breeze,hicolor" if mode == "light" else "breeze-dark,breeze,hicolor"
     (out / "index.theme").write_text(INDEX.format(name=name, inherits=inherits,
@@ -615,6 +879,8 @@ def write_theme(name, mode):
         (out / "scalable/places" / f"{n}.svg").write_text(s)
     for n, s in DEVICES.items():
         (out / "scalable/devices" / f"{n}.svg").write_text(s)
+    for n, s in DEVICES_SMALL.items():
+        (out / "scalable/devices-small" / f"{n}.svg").write_text(s)
     for n, (label, ck, g) in MIME.items():
         col = C[ck]
         (out / "scalable/mimetypes" / f"{n}.svg").write_text(MIME_CACHE.setdefault(n, mime_large(label, col, g)))

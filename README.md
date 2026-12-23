@@ -107,7 +107,7 @@ Sets the panel to 48 px – the buttons are then 40 × 40 px. Plasma restarts br
 
 ## Flat icons “Neo11” for Neo Explorer
 
-A second, independent icon set in a flat, almost square style: light yellow folders with a blue emblem, file types as white sheets with a colored label band (TXT, PDF, DOCX, ZIP, PY …), simple drives and fine square-line buttons. Two variants: **Neo11** for light and **Neo11-Dark** for dark surfaces. [Neo Explorer](https://github.com/RembrandtZ4/Neo-Explorer) picks them automatically; they can also be used system-wide. Missing icons come from Breeze.
+A second, independent icon set: flat, almost square light yellow folders, special folders (Home, Downloads, Documents, Pictures, Music, Videos, Desktop …) fully colored with a white emblem, file types as fine sheets with a colored label band (TXT, PDF, DOCX, ZIP, PY …), drives and devices with subtle depth, and fine square-line buttons. Two variants: **Neo11** for light and **Neo11-Dark** for dark surfaces. [Neo Explorer](https://github.com/RembrandtZ4/Neo-Explorer) picks them automatically; they can also be used system-wide. Missing icons come from Breeze.
 
 ![Neo11](docs/neo11.png)
 
@@ -241,7 +241,7 @@ Kleinere Symbole in der Taskleiste: `./install.sh 75` (siehe „Symbolgröße ä
 
 ## Flache Symbole „Neo11“ für Neo Explorer
 
-Ein zweiter, eigenständiger Symbolsatz im flachen, fast eckigen Stil: hellgelbe Ordner mit blauem Motiv, Dateitypen als weißes Blatt mit farbigem Band und Kürzel (TXT, PDF, DOCX, ZIP, PY …), schlichte Laufwerke und feine eckige Bedienelemente. Zwei Fassungen: **Neo11** für helle und **Neo11-Dark** für dunkle Oberflächen. [Neo Explorer](https://github.com/RembrandtZ4/Neo-Explorer) nimmt sie automatisch, sie lassen sich aber auch systemweit wählen. Fehlende Symbole kommen von Breeze.
+Ein zweiter, eigenständiger Symbolsatz: flache, fast eckige hellgelbe Ordner, besondere Ordner (Start, Downloads, Dokumente, Bilder, Musik, Videos, Desktop …) ganz eingefärbt mit weißem Motiv, Dateitypen als feines Blatt mit farbigem Band und Kürzel (TXT, PDF, DOCX, ZIP, PY …), Laufwerke und Geräte mit feiner Tiefe und feine eckige Bedienelemente. Zwei Fassungen: **Neo11** für helle und **Neo11-Dark** für dunkle Oberflächen. [Neo Explorer](https://github.com/RembrandtZ4/Neo-Explorer) nimmt sie automatisch, sie lassen sich aber auch systemweit wählen. Fehlende Symbole kommen von Breeze.
 
 ![Neo11](docs/neo11.png)
 

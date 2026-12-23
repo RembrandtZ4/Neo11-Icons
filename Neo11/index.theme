@@ -4,7 +4,7 @@ Comment=Flache, eckige Symbole für Neo Explorer und KDE Plasma – gelbe Ordner
 Inherits=breeze,hicolor
 Example=folder
 DisplayDepth=32
-Directories=scalable/actions,scalable/places,scalable/devices,scalable/mimetypes,scalable/mimetypes-small
+Directories=scalable/actions,scalable/places,scalable/devices,scalable/devices-small,scalable/mimetypes,scalable/mimetypes-small
 
 [scalable/actions]
 Size=16
@@ -24,6 +24,13 @@ Context=Places
 Size=64
 MinSize=8
 MaxSize=512
+Type=Scalable
+Context=Devices
+
+[scalable/devices-small]
+Size=16
+MinSize=8
+MaxSize=31
 Type=Scalable
 Context=Devices
 

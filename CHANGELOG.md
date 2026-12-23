@@ -1,5 +1,9 @@
 # Änderungen
 
+## 1.4.2 – 24.12.2026
+
+- Neo11 überarbeitet: besondere Ordner ganz eingefärbt mit weißem Motiv (Start blau, Downloads himmelblau, Dokumente indigo, Bilder türkis, Musik pink, Videos lila, Desktop schiefergrau …), Dateitypen und Geräte mit feiner Tiefe (zarte Verläufe, Lichtkante, weicher Schatten ohne SVG-Filter), feinere Linien und Schrift, Laufwerke in kleinen Größen mit kräftiger Kontur
+
 ## 1.4.1 – 23.12.2026
 
 - Neu: flache Symbolpakete „Neo11“ und „Neo11-Dark“ für Neo Explorer (Ordner hellgelb und fast eckig, Dateitypen mit Kürzel-Band, Laufwerke, Bedienelemente in feinen Strichen; kleine 16-px-Fassungen ohne Schrift), Installation mit `./install-neo11.sh` bzw. über `./install.sh`
