@@ -1,5 +1,9 @@
 # Änderungen
 
+## 1.4.1 – 23.12.2026
+
+- Neu: flache Symbolpakete „Neo11“ und „Neo11-Dark“ für Neo Explorer (Ordner hellgelb und fast eckig, Dateitypen mit Kürzel-Band, Laufwerke, Bedienelemente in feinen Strichen; kleine 16-px-Fassungen ohne Schrift), Installation mit `./install-neo11.sh` bzw. über `./install.sh`
+
 ## 1.4.0 – 26.11.2026
 
 - Neu: Plasma-Stil und Farbschema „Neo11“ auf Basis von Fluent-round-dark – silberner Akzent statt Blau, silberne Listenmarkierung, Infofenster von Breeze (die Fluent-Infofenster waren unter Plasma 6 hell und unlesbar)

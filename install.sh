@@ -55,6 +55,8 @@ WERKZEUG="$HOME/.local/share/neo11-icons/tools"
 mkdir -p "$WERKZEUG"
 cp tools/generate.py tools/protect.py tools/apply.sh "$WERKZEUG/"
 chmod +x "$WERKZEUG/apply.sh"
+# flache Symbole „Neo11“ für Neo Explorer gleich mit
+./install-neo11.sh
 
 "$WERKZEUG/apply.sh"
 echo "Fertig! Aktivieren: Systemeinstellungen ▸ Farben & Design ▸ Symbole ▸ „Neo11 Silber“"
